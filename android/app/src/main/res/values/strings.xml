@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">RunForm</string>
+    <string name="title_activity_main">RunForm</string>
+    <string name="package_name">com.whwellbo.runform</string>
+    <string name="custom_url_scheme">com.whwellbo.runform</string>
+</resources>

@@ -21,7 +21,7 @@ interface RunCameraPlugin {
 
 const RunCamera = registerPlugin<RunCameraPlugin>('RunCamera');
 
-export const canRecord = () => Capacitor.isNativePlatform() && Capacitor.getPlatform() === 'ios';
+export const canRecord = () => Capacitor.isNativePlatform() && ['ios', 'android'].includes(Capacitor.getPlatform());
 
 /** Steps to capture before stopping: ~12 landings per leg. */
 export const TARGET_STEPS = 24;

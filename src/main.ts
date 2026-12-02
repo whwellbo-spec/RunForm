@@ -1,4 +1,5 @@
 import './style.css';
+import { Capacitor } from '@capacitor/core';
 import { canRecord, recordRun, TARGET_STEPS } from './camera';
 import { CONNECTIONS, offset, type PoseTrack } from './analysis/landmarks';
 import { analyzeGait, type ContactEdit, type GaitResult } from './analysis/metrics';
@@ -121,6 +122,9 @@ $('runner-select').addEventListener('change', (e) => void selectRunner((e.target
 $('runner-filter').addEventListener('change', async (e) => { await selectRunner((e.target as HTMLSelectElement).value); void renderSessions(); });
 
 // ---------- home ----------
+if (Capacitor.getPlatform() === 'android') {
+  $('import-label').firstChild!.textContent = 'Analyze a video from your gallery';
+}
 if (canRecord()) {
   $('record-btn').hidden = false;
   $('import-label').classList.remove('btn-primary');
